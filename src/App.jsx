@@ -44,6 +44,32 @@ function App() {
     ["Contact", "#contact"],
   ];
 
+  const projects = [
+    {
+      number: "01",
+      category: "WEB DESIGN",
+      title: "Ciella by Z.D",
+      description:
+        "An elegant landing page concept for a Tunisian custom cake and pastry business.",
+      technologies: ["React", "TypeScript", "Tailwind CSS"],
+      image: "/projects/ciella-preview.png",
+      demo: "https://ciella-cake-atelier.lovable.app",
+      type: "Design Concept",
+    },
+    {
+  number: "02",
+  category: "AI & DATA SCIENCE",
+  title: "AirSense",
+  description:
+    "An air-quality analysis and prediction project focused on analyzing Tunisian air-quality data and forecasting future pollution levels using machine learning.",
+  technologies: ["Python", "Machine Learning", "Pandas", "Scikit-learn"],
+  image: "/projects/airsense-preview.png",
+  demo: null,
+  github: "https://github.com/mouelhi-omar/AirSense",
+  type: "Academic Project",
+},
+  ];
+
   return (
     <div className="app">
       <header className="navbar">
@@ -113,7 +139,7 @@ function App() {
               Available for freelance projects
             </div>
 
-            <p className="intro">HELLO, I'M OMAR MOULHEI</p>
+            <p className="intro">HELLO, I'M OMAR MOUELHI</p>
 
             <h1>
               Full-Stack
@@ -257,82 +283,71 @@ function App() {
   </div>
 </section>
 
-
-
 <section className="projects section" id="projects">
   <p className="section-label">MY WORK</p>
   <h2>Featured <span>Projects</span></h2>
   <p className="section-description">
-    A selection of projects demonstrating my development skills.
+    Explore my projects, experiments and practical development work.
   </p>
 
   <div className="project-grid">
+    {projects.map((project) => (
+      <article className="project-card" key={project.number}>
+        <div className="project-preview">
+          {project.image ? (
+            <img src={project.image} alt={project.title} />
+          ) : (
+            <div className="project-placeholder">
+              <Code2 size={45} />
+              <span>{project.title}</span>
+            </div>
+          )}
+          <span className="project-type">{project.type}</span>
+        </div>
 
-    <article className="project-card">
-      <div className="project-top">
-        <span className="project-number">01 / AI & DATA</span>
-        <span className="project-arrow">↗</span>
-      </div>
-      <h3>AirSense</h3>
-      <p>
-        An air-quality analysis and prediction application
-        using data science and machine learning.
-      </p>
-      <div className="project-tags">
-        <span>Python</span>
-        <span>Machine Learning</span>
-        <span>React</span>
-      </div>
-      <a href="https://github.com/mouelhi-omar"
-         target="_blank" rel="noreferrer" className="project-link">
-        View on GitHub ↗
-      </a>
-    </article>
+        <div className="project-top">
+          <span className="project-number">
+            {project.number} / {project.category}
+          </span>
+          <ArrowUpRight />
+        </div>
 
-    <article className="project-card">
-      <div className="project-top">
-        <span className="project-number">02 / FULL-STACK</span>
-        <span className="project-arrow">↗</span>
-      </div>
-      <h3>Web Management System</h3>
-      <p>
-        A web application with user management, backend
-        APIs and database integration.
-      </p>
-      <div className="project-tags">
-        <span>React</span>
-        <span>Node.js</span>
-        <span>MongoDB</span>
-      </div>
-      <a href="https://github.com/mouelhi-omar"
-         target="_blank" rel="noreferrer" className="project-link">
-        View on GitHub ↗
-      </a>
-    </article>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
 
-    <article className="project-card">
-      <div className="project-top">
-        <span className="project-number">03 / WEB DEVELOPMENT</span>
-        <span className="project-arrow">↗</span>
-      </div>
-      <h3>Business Website</h3>
-      <p>
-        A responsive website concept designed to help
-        local businesses present their services online.
-      </p>
-      <div className="project-tags">
-        <span>React</span>
-        <span>JavaScript</span>
-        <span>CSS</span>
-      </div>
-      <a href="https://github.com/mouelhi-omar"
-         target="_blank" rel="noreferrer" className="project-link">
-        View on GitHub ↗
-      </a>
-    </article>
+        <div className="project-tags">
+          {project.technologies.map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
+        </div>
 
+      {project.demo && (
+  <a
+    href={project.demo}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="project-link"
+  >
+    Visit Live Project <ArrowUpRight size={17} />
+  </a>
+)}
+
+{project.github && (
+  <a
+    href={project.github}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="project-link"
+  >
+    <FaGithub size={18} />
+    View on GitHub <ArrowUpRight size={17} />
+  </a>
+)}
+      </article>
+    ))}
   </div>
 </section>
+
 
 
 
